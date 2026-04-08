@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation"
 
 import { ModuleScreen } from "@/components/lifecycle/module-screen"
-import { getLifecycleBlockByModuleSlug, getLifecycleModuleBySlug } from "@/lib/lifecycle-modules"
+import { getLifecycleBlockByModuleSlug, getLifecycleModuleBySlug } from "@/lib/data/lifecycle/repository"
 
 export default async function LifecycleModulePage({
   params,
@@ -9,8 +9,10 @@ export default async function LifecycleModulePage({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const module = getLifecycleModuleBySlug(slug)
-  const block = getLifecycleBlockByModuleSlug(slug)
+  const [module, block] = await Promise.all([
+    getLifecycleModuleBySlug(slug),
+    getLifecycleBlockByModuleSlug(slug),
+  ])
 
   if (!module || !block) {
     notFound()

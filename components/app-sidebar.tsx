@@ -6,22 +6,24 @@ import type { CSSProperties } from "react"
 import { ArrowLeft, Boxes, ChevronRight, LayoutDashboard, PanelLeftClose } from "lucide-react"
 
 import {
-  getLifecycleBlockByPathname,
-  getLifecycleModuleByPathname,
-  lifecycleBlocks,
-} from "@/lib/lifecycle-modules"
-import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
   useSidebar,
 } from "@/components/ui/sidebar"
+import { useLifecycleCatalog } from "@/hooks/use-lifecycle-catalog"
+import { lifecycleBlocks as assetCoreModules } from "@/lib/lifecycle-modules"
 import { cn } from "@/lib/utils"
 
 export function AppSidebar() {
   const pathname = usePathname()
   const { isMobile, setOpenMobile, toggleSidebar } = useSidebar()
+  const {
+    blocks: lifecycleBlocks,
+    getBlockByPathname,
+    getModuleByPathname,
+  } = useLifecycleCatalog()
 
   const closeMobileSidebar = () => {
     if (isMobile) {
@@ -29,8 +31,8 @@ export function AppSidebar() {
     }
   }
 
-  const currentModule = getLifecycleModuleByPathname(pathname)
-  const currentBlock = getLifecycleBlockByPathname(pathname)
+  const currentModule = getModuleByPathname(pathname)
+  const currentBlock = getBlockByPathname(pathname)
 
   return (
     <Sidebar
@@ -196,4 +198,4 @@ export function AppSidebar() {
   )
 }
 
-export { lifecycleBlocks as assetCoreModules }
+export { assetCoreModules }
